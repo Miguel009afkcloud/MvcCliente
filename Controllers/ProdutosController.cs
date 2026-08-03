@@ -28,5 +28,22 @@ namespace MvcCliente.Controllers
             }
             return View(produto);
         }
+        // GET: Produtos/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
+        // POST: Produtos/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Produto produto)
+        {
+            if (ModelState.IsValid)
+            {
+                var novoProduto = await _apiService.AddProdutoAsync(produto);
+                return RedirectToAction(nameof(Index));
+            }
+            return View(produto);
+        }
     }
 }
